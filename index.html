@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Social Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">AI Social Agent <span> BẢN KHỞI ĐẦU</span></div><div class="status"><i></i> Chế độ thử nghiệm</div></header>
+<main>
+<section class="hero">
+  <div><p class="eyebrow">TRỢ LÝ BÁN HÀNG</p><h1>Quản lý tương tác<br>trên một màn hình</h1>
+  <p class="muted">Lên kế hoạch, xem nội dung cần xử lý và duyệt câu trả lời trước khi gửi.</p></div>
+  <div class="hero-mark">AI</div>
+</section>
+<section class="stats">
+ <article><small>Việc chờ duyệt</small><strong id="pendingCount">3</strong></article>
+ <article><small>Đã xử lý hôm nay</small><strong id="doneCount">0</strong></article>
+ <article><small>Kênh kết nối</small><strong>0/2</strong></article>
+</section>
+<section class="panel">
+ <div class="section-head"><div><p class="eyebrow">ĐIỀU KHIỂN</p><h2>Giao việc cho AI</h2></div></div>
+ <textarea id="command" placeholder="Ví dụ: Soạn câu trả lời lịch sự cho khách hỏi giá bộ đồ ngủ..."></textarea>
+ <button id="addTask">Tạo công việc</button>
+ <p class="hint">Bản này lưu công việc mẫu trên màn hình hiện tại; chưa gửi bình luận, tin nhắn hay lời mời kết bạn.</p>
+</section>
+<section class="panel">
+ <div class="section-head"><div><p class="eyebrow">HỘP DUYỆT</p><h2>Công việc cần xem</h2></div><span class="pill">Cần bạn xác nhận</span></div>
+ <div id="tasks" class="tasks"></div>
+</section>
+<section class="panel">
+ <p class="eyebrow">KẾT NỐI NỀN TẢNG</p><h2>Facebook Page · TikTok Shop</h2>
+ <p class="muted">Chưa kết nối tài khoản. Khi triển khai thật, hệ thống sẽ dùng quyền/API chính thức và chỉ thao tác trong phạm vi nền tảng cho phép.</p>
+ <div class="connect-row"><span>Facebook Page</span><b>Chưa kết nối</b></div>
+ <div class="connect-row"><span>TikTok Shop</span><b>Chưa kết nối</b></div>
+</section>
+<footer>AI Social Agent · Prototype · Không tự động gửi nội dung</footer>
+</main>
+<script src="app.js"></script>
+</body></html>

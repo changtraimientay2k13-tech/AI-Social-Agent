@@ -3,6 +3,7 @@ const API = "https://ai-social-agent-ri4t.onrender.com";
 
 const list = document.getElementById("tasks");
 const command = document.getElementById("command");
+
 let tasks = [];
 let done = 0;
 
@@ -12,9 +13,12 @@ async function loadTasks() {
     if (!response.ok) throw new Error("API error");
 
     const data = await response.json();
-    tasks = data.tasks.filter(t => t.status === "pending_review");
-    done = data.tasks.filter(t =>
-      t.status === "approved_for_manual_action"
+    tasks = data.tasks.filter(
+      t => t.status === "pending_review"
+    );
+
+    done = data.tasks.filter(
+      t => t.status === "approved_for_manual_action"
     ).length;
 
     render();
@@ -26,27 +30,19 @@ async function loadTasks() {
 function render() {
   list.innerHTML = "";
 
-  tasks.forEach((task, index) => {
+  tasks.forEach(task => {
     const el = document.createElement("article");
     el.className = "task";
 
-    const top = document.createElement("div");
-    top.className = "task-top";
-
-    const left = document.createElement("div");
     const title = document.createElement("h3");
     title.textContent = task.title;
 
     const desc = document.createElement("p");
     desc.textContent = task.description;
 
-    left.append(title, desc);
-
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = task.platform || "Công việc mới";
-
-    top.append(left, tag);
 
     const actions = document.createElement("div");
     actions.className = "task-actions";
@@ -56,23 +52,23 @@ function render() {
 
     approve.onclick = async () => {
       approve.disabled = true;
+
       try {
-        const response = await fetch(
+        const r = await fetch(
           `${API}/api/tasks/${task.id}/approve`,
           { method: "POST" }
         );
 
-        if (!response.ok) throw new Error("Không duyệt được");
-
+        if (!r.ok) throw new Error("Approve failed");
         await loadTasks();
-      } catch (error) {
-        alert("Lỗi kết nối. Thử lại nhé.");
+      } catch {
+        alert("Không duyệt được. Thử lại.");
         approve.disabled = false;
       }
     };
 
     actions.append(approve);
-    el.append(top, actions);
+    el.append(title, desc, tag, actions);
     list.append(el);
   });
 
@@ -82,8 +78,9 @@ function render() {
 
 document.getElementById("addTask").onclick = async () => {
   const value = command.value.trim();
+
   if (!value) {
-    alert("Hãy nhập yêu cầu trước.");
+    alert("Hãy nhập yêu cầu.");
     return;
   }
 
@@ -98,12 +95,12 @@ document.getElementById("addTask").onclick = async () => {
       })
     });
 
-    if (!response.ok) throw new Error("Không tạo được công việc");
+    if (!response.ok) throw new Error("Create failed");
 
     command.value = "";
     await loadTasks();
-  } catch (error) {
-    alert("Không kết nối được máy chủ. Thử lại nhé.");
+  } catch {
+    alert("Không gửi được công việc lên máy chủ.");
   }
 };
 
